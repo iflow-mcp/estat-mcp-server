@@ -227,10 +227,12 @@ async def get_e_stat_data_catalog(
     )
     return await make_e_stat_request(url)
 
-def main() -> None:
-    print("Starting Oura MCP server!")
-    mcp_server.run(transport="stdio")
+async def main() -> None:
+    print("Starting E-Stat MCP server!")
+    await mcp_server.run_stdio_async()
 
 if __name__ == "__main__":
-    main()
+    import anyio
+    # Use anyio.run to start the server
+    anyio.run(main)
 
